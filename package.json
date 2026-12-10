@@ -1,0 +1,32 @@
+{
+  "name": "ai_rob",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "esbuild lipSync.test.ts --bundle --platform=node --outfile=out/lipSync.test.cjs --log-level=error && node --test out/lipSync.test.cjs",
+    "typecheck": "tsc --noEmit -p .",
+    "studio": "remotion studio index.ts",
+    "render": "remotion render index.ts AIRobTalking out/ai_rob_talking.mp4",
+    "strip": "esbuild strip.tsx --bundle --platform=node --outfile=out/strip.cjs --log-level=error && node out/strip.cjs && python3 shot_strip.py",
+    "render:voice": "remotion render index.ts AIRobVoiceover out/ai_rob_voiceover.mp4"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "@remotion/media-utils": "^4.0.549",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,6 @@
+node_modules/
+*.cjs
+out/
+sheet.html
+lipsync_strip.html
+public/*.wav
